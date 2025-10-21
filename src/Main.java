@@ -1,0 +1,74 @@
+import entities.Midia;
+import entities.Musica;
+
+import java.sql.Array;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+void main(){
+    var listaDeReproducao = new ArrayList<Midia>();
+    var biblioteca = new ArrayList<Midia>();
+    System.out.println("Bem vindo ao seu player de mídia!");
+    var scanner = new Scanner(System.in);
+    while (true){
+        System.out.println("""
+                Digite a opção desejada:
+                1- Adicionar música
+                2- Adicionar podcast
+                3- Adicionar mídia a lista de reprodução
+                4- Play
+                5- Sair
+                """);
+        var opcao = scanner.nextInt();
+        scanner.nextLine();
+        if (opcao == 1)
+            AdicionarMusica(scanner, biblioteca);
+        else if (opcao == 3)
+            AdicionarListaReproducao(scanner,biblioteca, listaDeReproducao);
+        else if (opcao == 4)
+            Reproduzir(listaDEReproducao);
+
+         else if (opcao == 5)
+            System.exit(0);
+
+
+    }
+
+}
+
+public static void AdicionarMusica(Scanner scanner, ArrayList<Midia> biblioteca) {
+    System.out.println("Digite o título da música");
+    var titulo = scanner.nextLine();
+    System.out.println("Digite o artista da música");
+    var artista = scanner.nextLine();
+    System.out.println("Digite o gênero da música");
+    var genero = scanner.nextLine();
+    System.out.println("Digite o BPM da música");
+    var bpm = scanner.nextInt();
+    scanner.nextLine();
+
+    var musica = new Musica();
+    musica.titulo = titulo;
+    musica.artista = artista;
+    musica.genero = genero;
+    musica.bpm = bpm;
+    biblioteca.add(musica);
+
+}
+public static void AdicionarListaReproducao(
+        Scanner scanner, ArrayList<Midia> biblioteca,
+        ArrayList<Midia> listaDeReproducao
+)
+{
+    System.out.println("Digite o número da mídia a ser adicionada:");
+    var opcao = scanner.nextInt();
+    scanner.nextLine();
+    listaDeReproducao.add(biblioteca.get(opcao));
+    System.out.println("Mídia adicionada a lista de reprodução!");
+}
+
+public static void Reproduzir(ArrayList<Midia> listaDeReproducao){
+    for(var midia : listaDeReproducao)
+        System.out.println("Reproduzindo: " + midia.titulo);
+    System.out.println("Player pausado");
+}
